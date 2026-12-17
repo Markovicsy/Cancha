@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-gray-50 text-gray-900 antialiased; }
+  :focus-visible { @apply outline-none ring-2 ring-emerald-500 ring-offset-1; }
+}
+
+@layer components {
+  .campo { @apply w-full rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-sm text-gray-800 placeholder-gray-400 transition focus:border-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-100 disabled:bg-gray-100 disabled:text-gray-400; }
+  .btn { @apply inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 py-2.5 text-sm font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primario { @apply btn bg-emerald-700 text-white hover:bg-emerald-800; }
+  .btn-secundario { @apply btn border border-gray-300 bg-white text-gray-700 hover:bg-gray-50; }
+  .btn-peligro { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+  .tarjeta { @apply rounded-2xl border border-gray-200 bg-white shadow-sm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Al imprimir sale solo el comprobante o la liquidación (ver imprimir() en ui.tsx) */
+#impresion { display: none; }
+@media print {
+  @page { margin: 14mm; }
+  body.imprimiendo { background: #fff; }
+  body.imprimiendo #root { display: none; }
+  body.imprimiendo #impresion { display: block; }
+  body.imprimiendo #impresion > * { border: 0; box-shadow: none; padding: 0; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}
